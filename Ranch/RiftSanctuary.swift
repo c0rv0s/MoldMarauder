@@ -89,25 +89,14 @@ final class CrystalPrison {
 
 @MainActor
 final class RiftSanctuary {
-    private struct Pose {
-        let time: Float
-        let transform: simd_float4x4
-        var position: SIMD3<Float> {
-            let p = transform.columns.3
-            return [p.x, p.y, p.z]
-        }
-    }
-
     private struct Guardian {
         let prison: CrystalPrison
         let roaming: SCNNode
         let interference: SCNNode
-        let tracers: [SCNNode]
         let home: TrailPoint
         var position: TrailPoint
         var releasedAt: Float?
         var glitchedAt: Float?
-        var poses: [Pose] = []
     }
 
     private let map: TrailMap
@@ -139,15 +128,11 @@ final class RiftSanctuary {
                 line.categoryBitMask = 2
             }
             root.addChildNode(interference)
-            let tracers = [0x8DF1F1, 0xF895DF, 0xD7ABFF, 0xFFD88A].map { tone in
-                art.metaphaseTrace(UInt32(tone))
-            }
-            tracers.forEach { root.addChildNode($0) }
             let free = released.contains(index)
             prison.shell.isHidden = free
             prison.captive.isHidden = free
             roaming.isHidden = !free
-            guardians.append(.init(prison: prison, roaming: roaming, interference: interference, tracers: tracers, home: point, position: point,
+            guardians.append(.init(prison: prison, roaming: roaming, interference: interference, home: point, position: point,
                                    releasedAt: free ? -100 : nil))
         }
         animate(at: 0, reduced: true)
@@ -217,29 +202,6 @@ final class RiftSanctuary {
                     line.scale.x = 0.38 + Float((slice + band * 3) % 5) * 0.21
                 }
             }
-            recordTracers(for: i, at: time, hidden: reduced || vanish > 0.08)
         }
     }
-
-    private func recordTracers(for index: Int, at time: Float, hidden: Bool) {
-        var guardian = guardians[index]
-        let silhouette = guardian.roaming
-        if time - (guardian.poses.last?.time ?? -1) >= 0.032 {
-            guardian.poses.append(.init(time: time, transform: silhouette.simdTransform))
-            guardian.poses.removeAll { time - $0.time > 0.48 }
-            guardians[index].poses = guardian.poses
-        }
-        let delays: [Float] = [0.075, 0.145, 0.23, 0.33]
-        for (i, tracer) in guardian.tracers.enumerated() {
-            guard !hidden, let pose = guardian.poses.last(where: { $0.time <= time - delays[i] }) else {
-                tracer.isHidden = true
-                continue
-            }
-            let movement = simd_distance(pose.position, silhouette.simdPosition)
-            tracer.isHidden = movement < 0.065
-            tracer.simdTransform = pose.transform
-            tracer.opacity = CGFloat(min(1, movement / 0.36) * (0.33 - Float(i) * 0.063))
-        }
-    }
-
 }

@@ -152,34 +152,4 @@ extension RanchArt {
         placeMoldFace(.metaphase, on: face, eyes: [0, 0.72, 0.60], scale: 0.74)
         root.addChildNode(face.flattenedClone())
     }
-
-    /// A flat afterimage of the crystal's front silhouette, left behind as a Guardian moves.
-    func metaphaseTrace(_ tone: UInt32) -> SCNNode {
-        let path = UIBezierPath()
-        path.usesEvenOddFillRule = true
-        let points: [CGPoint] = [.init(x: -0.62, y: 0.06), .init(x: 0.62, y: 0.06), .init(x: 0.62, y: 1.18),
-                                 .init(x: 0.46, y: 1.18), .init(x: 0.46, y: 1.58), .init(x: -0.26, y: 1.58),
-                                 .init(x: -0.26, y: 1.18), .init(x: -0.62, y: 1.18)]
-        for (index, point) in points.enumerated() {
-            if index == 0 { path.move(to: point) } else { path.addLine(to: point) }
-        }
-        path.close()
-        for (index, point) in points.reversed().enumerated() {
-            let inset = CGPoint(x: point.x * 0.87, y: 0.82 + (point.y - 0.82) * 0.87)
-            if index == 0 { path.move(to: inset) } else { path.addLine(to: inset) }
-        }
-        path.close()
-        let geometry = SCNShape(path: path, extrusionDepth: 0.025)
-        let ink = SCNMaterial()
-        ink.lightingModel = .constant
-        ink.diffuse.contents = pigment(tone)
-        ink.isDoubleSided = true
-        ink.writesToDepthBuffer = false
-        geometry.firstMaterial = ink
-        let echo = SCNNode(geometry: geometry)
-        echo.categoryBitMask = 2
-        echo.castsShadow = false
-        echo.isHidden = true
-        return echo
-    }
 }

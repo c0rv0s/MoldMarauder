@@ -100,10 +100,10 @@
         <li>To provide AR photo mode, which requires the device camera.</li>
       </ul>
 
-      <h2 id="face-reactions">Face Reactions and face data</h2>
-      <p>Face Reactions is off when you open AR photo mode. In the front camera, you can choose Face Reactions and confirm that you want to enable it for that session. ARKit then estimates smile and frown movements. The app uses those expression values to make your molds bounce or droop in the live view.</p>
-      <p>Expression values are processed on your device as frames arrive and then discarded. The app does not save them, include them in photos or videos, upload them, or disclose them to third parties. There are no stored expression values to delete. The app does not use face geometry to identify anyone.</p>
-      <p>Turn Face Reactions off in the camera view or close AR photo mode to stop face tracking. You can take selfies with Face Reactions off or revoke camera access in your device settings.</p>
+      <h2 id="face-reactions">Camera Reactions and gesture data</h2>
+      <p>Before enabling Camera Reactions, the app asks you to confirm and remembers your choice on this device. With Camera Reactions on, either camera can recognize smiles, frowns, winks, puckered lips, and hand waves to animate molds in the live view. Supported front cameras use ARKit expression values. The app uses Apple Vision to estimate hand movements and to recognize expressions when ARKit face tracking is unavailable for the selected camera.</p>
+      <p>Expression values and hand and facial landmarks are processed on your device and discarded. A short in-memory history of hand movement detects a wave. The app does not save these measurements, include them in photos or videos, upload them, or disclose them to third parties. There are no stored gesture measurements to delete. The app does not use the measurements to identify anyone.</p>
+      <p>Turn Camera Reactions off in the game’s Settings or close AR photo mode to stop gesture detection. You can take photos and videos with Camera Reactions off. The regular selfie camera uses device rotation for placement and does not store or share motion data. You can revoke camera access in your device settings.</p>
 
       <h2>Information sharing</h2>
       <p>The app does not sell your personal information.</p>
